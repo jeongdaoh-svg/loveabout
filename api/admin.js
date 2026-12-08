@@ -41,10 +41,10 @@ module.exports = async (req, res) => {
     }
     if (b.action === "update") {
       const id = Number(b.id); const f = b.fields || {};
-      const map = { status: "status", adminMemo: "admin_memo", name: "name", phone: "phone", spouseName: "spouse_name", spousePhone: "spouse_phone", email: "email", weddingDate: "wedding_date", weddingTime: "wedding_time", hall: "hall", snapProduct: "snap_product", dvdProduct: "dvd_product", partnerCode: "partner_code", receiptType: "receipt_type", receiptNumber: "receipt_number", message: "message" };
+      const map = { status: "status", adminMemo: "admin_memo", name: "name", phone: "phone", spouseName: "spouse_name", spousePhone: "spouse_phone", email: "email", address: "address", weddingDate: "wedding_date", weddingTime: "wedding_time", hall: "hall", snapProduct: "snap_product", dvdProduct: "dvd_product", partnerCode: "partner_code", receiptType: "receipt_type", receiptNumber: "receipt_number", message: "message" };
       const sets = [], args = [];
       for (const [k, col] of Object.entries(map)) if (k in f) {
-        let v = clip(f[k], k === "message" || k === "adminMemo" ? 2000 : 80);
+        let v = clip(f[k], k === "message" || k === "adminMemo" ? 2000 : k === "address" ? 300 : 80);
         if (k === "status" && !STATUSES.includes(v)) return fail(res, 400, "상태 값을 다시 선택해 주세요.");
         if ((k === "phone" || (k === "spousePhone" && v)) && !PHONE.test(v)) return fail(res, 400, "연락처는 010-0000-0000 형식으로 적어주세요.");
         sets.push(col + "=?"); args.push(v);
