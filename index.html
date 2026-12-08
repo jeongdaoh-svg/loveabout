@@ -706,7 +706,6 @@ footer .base{padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-
         <div class="f"><label for="fphone">예약자 연락처 *</label><input id="fphone" class="ph" type="tel" inputmode="numeric" required placeholder="010-0000-0000" maxlength="13"></div>
         <div class="f"><label for="fsname">배우자 이름 *</label><input id="fsname" placeholder="예) 김영희" maxlength="20"></div>
         <div class="f"><label for="fsphone">배우자 연락처 *</label><input id="fsphone" class="ph" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13"></div>
-        <div class="f"><label for="faddress">상품 받을 주소 *</label><input id="faddress" required placeholder="도로명/지번 주소와 상세주소를 적어주세요" autocomplete="street-address" maxlength="300"></div>
         <div class="f"><label for="femail">이메일 *</label><input id="femail" type="email" inputmode="email" required placeholder="예) love@naver.com" autocomplete="email" maxlength="80"></div>
       </fieldset>
       <fieldset class="fs"><legend>예식 정보</legend>
@@ -732,6 +731,7 @@ footer .base{padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-
           </div>
           <input id="freceipt" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" aria-label="현금영수증 번호">
         </div>
+        <div class="f full"><label for="faddress">상품 받을 주소 *</label><input id="faddress" required placeholder="도로명/지번 주소와 상세주소를 적어주세요" autocomplete="street-address" maxlength="300"></div>
         <div class="f full"><label for="fmsg">요청사항</label><textarea id="fmsg" maxlength="1500" placeholder="원하시는 분위기, 2부 진행 여부, 궁금한 점을 자유롭게 적어주세요."></textarea></div>
       </fieldset>
       <fieldset class="fs"><legend>글 비밀번호 <small>나중에 MY BOOKING에서 내 예약을 확인할 때 필요해요 · 예약 확인을 도와드리기 위해 관리자도 볼 수 있으니 다른 곳에서 쓰는 비밀번호는 피해주세요</small></legend>
@@ -913,10 +913,10 @@ function bindAdm(root){root.querySelectorAll(".admB").forEach(b=>b.onclick=()=>{
 function renderDetail(x){const row=(k,v)=>v?`<div class="kv"><span class="k">${k}</span> : <span class="v">${escH(v)}</span></div>`:"";const sec=(t,b)=>b?`<section><h5>${t}</h5><div class="kvs">${b}</div></section>`:"";
  return `<article class="mine"><div class="mine-top"><p>${fmtDate(x.createdAt)} 접수</p>${isAdm()?badges(x).replace(/<\/span>$/,`<button type="button" class="badge admB" data-cm="down" data-id="${x.id}">계약서 다운</button><button type="button" class="badge admB fill" data-cm="send" data-id="${x.id}">계약서 발송</button></span>`):badges(x)}</div>${isAdm()?'<p class="admMsg" role="status"></p>':""}
    <div class="bk-title">러브어바웃 예약글 작성 목록</div>
-   ${sec("예약자 정보",row("예약자 이름",x.name)+row("예약자 연락처",x.phone)+row("배우자 이름",x.spouseName)+row("배우자 연락처",x.spousePhone)+row("이메일",x.email)+row("상품 받을 주소",x.address))}
+   ${sec("예약자 정보",row("예약자 이름",x.name)+row("예약자 연락처",x.phone)+row("배우자 이름",x.spouseName)+row("배우자 연락처",x.spousePhone)+row("이메일",x.email))}
    ${sec("예식 정보",row("예식 날짜",x.weddingDate)+row("예식 시작 시간",fmtTime(x.weddingTime))+row("예식장",x.hall))}
    ${sec("선택 상품",row("본식 스냅",withAdd(x.snapProduct,"스냅",x.addons))+row("본식 DVD",withAdd(x.dvdProduct,"영상",x.addons)))}
-   ${sec("기타",row("짝꿍코드",x.partnerCode)+row("현금영수증",x.receiptType&&x.receiptType!=="none"?rtypeLabel[x.receiptType]+" "+x.receiptNumber:"발행 안 함")+row("요청사항",x.message)+row("작성일",fmtDate(x.createdAt)))}
+   ${sec("기타",row("짝꿍코드",x.partnerCode)+row("현금영수증",x.receiptType&&x.receiptType!=="none"?rtypeLabel[x.receiptType]+" "+x.receiptNumber:"발행 안 함")+row("상품 받을 주소",x.address)+row("요청사항",x.message)+row("작성일",fmtDate(x.createdAt)))}
    ${payHTML(x)}
   </article><div class="mine-end"><button class="btn sm" type="button" id="lkBack">목록으로</button><button class="btn sm lkDel" type="button" id="lkDel">삭제</button></div><p class="ferr lkDelMsg" id="lkDelMsg" role="alert"></p>`}
 function renderList(items){const L=$("#myList");$("#myPosts").innerHTML="";
