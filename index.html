@@ -731,7 +731,7 @@ footer .base{padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-
           </div>
           <input id="freceipt" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" aria-label="현금영수증 번호">
         </div>
-        <div class="f full"><label for="faddress">상품 받을 주소 *</label><input id="faddress" required placeholder="도로명/지번 주소와 상세주소를 적어주세요" autocomplete="street-address" maxlength="300"></div>
+        <div class="f full"><label for="faddress">상품 받을 주소 * <small id="addressHelp">*거주지 확정이 아니시라면 예정 지역만 적어주세요.</small></label><input id="faddress" aria-describedby="addressHelp" required placeholder="도로명/지번 주소와 상세주소를 적어주세요" autocomplete="street-address" maxlength="300"></div>
         <div class="f full"><label for="fmsg">요청사항</label><textarea id="fmsg" maxlength="1500" placeholder="원하시는 분위기, 2부 진행 여부, 궁금한 점을 자유롭게 적어주세요."></textarea></div>
       </fieldset>
       <fieldset class="fs"><legend>글 비밀번호 <small>나중에 MY BOOKING에서 내 예약을 확인할 때 필요해요 · 예약 확인을 도와드리기 위해 관리자도 볼 수 있으니 다른 곳에서 쓰는 비밀번호는 피해주세요</small></legend>
