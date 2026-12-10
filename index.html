@@ -876,9 +876,12 @@ const fmtPhone=v=>{const d=v.replace(/\D/g,"").slice(0,11);if(d.length<4)return 
 const fmtBiz=v=>{const d=v.replace(/\D/g,"").slice(0,10);if(d.length<4)return d;if(d.length<6)return d.slice(0,3)+"-"+d.slice(3);return d.slice(0,3)+"-"+d.slice(3,5)+"-"+d.slice(5)};
 document.querySelectorAll("input.ph").forEach(i=>i.addEventListener("input",()=>{i.value=fmtPhone(i.value)}));
 const rc=$("#freceipt"),rtype=()=>(document.querySelector('input[name="rtype"]:checked')||{}).value||"none";
-function syncReceipt(){const t=rtype();rc.disabled=t==="none";rc.placeholder=t==="business"?"000-00-00000":t==="personal"?"010-0000-0000":"발행하지 않아요";rc.maxLength=t==="business"?12:13;rc.value=t==="business"?fmtBiz(rc.value):t==="personal"?fmtPhone(rc.value):""}
+const fmtReceiptPhone=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.slice(0,3)+(d.length>3?"-"+d.slice(3,7):"")+(d.length>7?"-"+d.slice(7):"")};
+const receiptPhonePattern=/^010-\d{4}-\d{4}$/;
+function formatReceipt(){rc.value=rtype()==="business"?fmtBiz(rc.value):rtype()==="personal"?fmtReceiptPhone(rc.value):""}
+function syncReceipt(){const t=rtype();rc.disabled=t==="none";rc.required=t!=="none";rc.placeholder=t==="business"?"000-00-00000":t==="personal"?"010-0000-0000":"발행하지 않아요";rc.maxLength=t==="business"?12:13;rc.pattern=t==="business"?"[0-9]{3}-[0-9]{2}-[0-9]{5}":"010-[0-9]{4}-[0-9]{4}";rc.title=t==="business"?"사업자번호를 000-00-00000 형식으로 입력해 주세요.":"휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.";formatReceipt()}
 document.querySelectorAll('input[name="rtype"]').forEach(i=>i.onchange=syncReceipt);
-rc.addEventListener("input",()=>{rc.value=rtype()==="business"?fmtBiz(rc.value):fmtPhone(rc.value)});syncReceipt();
+rc.addEventListener("input",formatReceipt);rc.addEventListener("blur",formatReceipt);syncReceipt();
 const escH=escA;
 const fmtDate=iso=>{const p=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(iso));const g=k=>p.find(x=>x.type===k).value;return g("year")+"."+g("month")+"."+g("day")};
 const rtypeLabel={personal:"휴대폰 번호",business:"사업자번호",none:"발행 안 함"};
@@ -966,7 +969,7 @@ $("#step2").addEventListener("submit",async e=>{e.preventDefault();const err=$("
  for(const [id,m] of [["#fregion","예식 지역명을 적어주세요. 예) 천안"],["#fhall","장소명을 적어주세요. 예) 베리컨벤션"],["#froom","홀명을 적어주세요. 예) 라벤더홀"]])if(!$(id).value.trim())return bad(m,$(id));
  if($("#ftravel").value.trim()==="")return bad("안내받은 출장비를 적어주세요. 없으시면 0으로 적어주세요.",$("#ftravel"));
  if(!d.snapProduct&&!d.dvdProduct)return bad("본식 스냅이나 본식 DVD 중 하나 이상 선택해 주세요.",$("#pickSnap input"));
- if(d.receiptType==="personal"&&!P.test(d.receiptNumber))return bad("현금영수증 휴대폰 번호를 010-0000-0000 형식으로 적어주세요.",rc);
+ if(d.receiptType==="personal"&&!receiptPhonePattern.test(d.receiptNumber))return bad("현금영수증 휴대폰 번호를 010-0000-0000 형식으로 적어주세요.",rc);
  if(d.receiptType==="business"&&!/^\d{3}-\d{2}-\d{5}$/.test(d.receiptNumber))return bad("사업자번호를 000-00-00000 형식으로 적어주세요.",rc);
  if(d.password.length<4)return bad("비밀번호를 4자 이상으로 정해주세요.",$("#fpw"));
  if(d.password!==$("#fpw2").value)return bad("비밀번호 확인이 일치하지 않아요.",$("#fpw2"));
