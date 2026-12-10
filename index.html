@@ -729,7 +729,8 @@ footer .base{padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-
             <label><input type="radio" name="rtype" value="business"><span>사업자번호</span></label>
             <label><input type="radio" name="rtype" value="none"><span>발행 안 함</span></label>
           </div>
-          <input id="freceipt" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" aria-label="현금영수증 번호">
+          <input id="freceipt" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" aria-label="현금영수증 번호" aria-describedby="receiptHint">
+          <small id="receiptHint" class="soft">휴대폰 번호 발행 시 비워두시면 예약자 연락처로 자동 입력됩니다. 사업자번호는 직접 입력해 주세요.</small>
         </div>
         <div class="f full"><label for="faddress">상품 받을 주소 * <small id="addressHelp">*거주지 확정이 아니시라면 예정 지역만 적어주세요.</small></label><input id="faddress" aria-describedby="addressHelp" required placeholder="도로명/지번 주소와 상세주소를 적어주세요" autocomplete="street-address" maxlength="300"></div>
         <div class="f full"><label for="fmsg">요청사항</label><textarea id="fmsg" maxlength="1500" placeholder="원하시는 분위기, 2부 진행 여부, 궁금한 점을 자유롭게 적어주세요."></textarea></div>
@@ -878,8 +879,9 @@ document.querySelectorAll("input.ph").forEach(i=>i.addEventListener("input",()=>
 const rc=$("#freceipt"),rtype=()=>(document.querySelector('input[name="rtype"]:checked')||{}).value||"none";
 const fmtReceiptPhone=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.slice(0,3)+(d.length>3?"-"+d.slice(3,7):"")+(d.length>7?"-"+d.slice(7):"")};
 const receiptPhonePattern=/^010-\d{4}-\d{4}$/;
+function fillReceiptFromBooker(){if(rtype()==="personal"&&!rc.value.trim())rc.value=fmtReceiptPhone($("#fphone").value)}
 function formatReceipt(){rc.value=rtype()==="business"?fmtBiz(rc.value):rtype()==="personal"?fmtReceiptPhone(rc.value):""}
-function syncReceipt(){const t=rtype();rc.disabled=t==="none";rc.required=t!=="none";rc.placeholder=t==="business"?"000-00-00000":t==="personal"?"010-0000-0000":"발행하지 않아요";rc.maxLength=t==="business"?12:13;rc.pattern=t==="business"?"[0-9]{3}-[0-9]{2}-[0-9]{5}":"010-[0-9]{4}-[0-9]{4}";rc.title=t==="business"?"사업자번호를 000-00-00000 형식으로 입력해 주세요.":"휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.";formatReceipt()}
+function syncReceipt(){const t=rtype();rc.disabled=t==="none";rc.required=t==="business";rc.placeholder=t==="business"?"000-00-00000":t==="personal"?"010-0000-0000":"발행하지 않아요";rc.maxLength=t==="business"?12:13;rc.pattern=t==="business"?"[0-9]{3}-[0-9]{2}-[0-9]{5}":"010-[0-9]{4}-[0-9]{4}";rc.title=t==="business"?"사업자번호를 000-00-00000 형식으로 입력해 주세요.":"휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.";formatReceipt()}
 document.querySelectorAll('input[name="rtype"]').forEach(i=>i.onchange=syncReceipt);
 rc.addEventListener("input",formatReceipt);rc.addEventListener("blur",formatReceipt);syncReceipt();
 const escH=escA;
@@ -949,6 +951,7 @@ $("#lookup").addEventListener("submit",async e=>{e.preventDefault();const err=$(
  catch(x){err.textContent=x.message}
  finally{btn.disabled=false;btn.textContent="내 예약글 찾기"}});
 $("#step2").addEventListener("submit",async e=>{e.preventDefault();const err=$("#ferr"),btn=$("#fsubmit");
+ fillReceiptFromBooker();
  const ck=n=>(document.querySelector(`#step2 input[name="${n}"]:checked`)||{}).value||"";
  const d={name:$("#fname").value.trim(),phone:$("#fphone").value.trim(),spouseName:$("#fsname").value.trim(),spousePhone:$("#fsphone").value.trim(),email:$("#femail").value.trim(),address:$("#faddress").value.trim(),
   weddingDate:$("#fdate").value,weddingTime:$("#ftime").value.trim(),hall:[$("#fregion"),$("#fhall"),$("#froom")].map(e=>e.value.trim().replace(/\s+/g," ")).join(" "),
