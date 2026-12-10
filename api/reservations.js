@@ -24,6 +24,7 @@ function validate(b) {
     addons: JSON.stringify((Array.isArray(b.addons) ? b.addons : []).slice(0, 20).map((x) => clip(x, 60)).filter(Boolean)),
     partner_code: clip(b.partnerCode, 30), receipt_type: clip(b.receiptType, 20), receipt_number: clip(b.receiptNumber, 13), message: clip(b.message, 1500),
   };
+  if (d.receipt_type === "personal" && !d.receipt_number) d.receipt_number = d.phone;
   const e = [];
   if (!b.agreeNotice || !b.agreePrivacy) e.push("필독사항과 개인정보 처리방침에 동의해 주세요.");
   if (d.name.length < 2) e.push("예약자 성함을 적어주세요.");
